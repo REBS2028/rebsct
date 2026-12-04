@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { validateActions, renderActions } from './lib/action-content.mjs';
 import { validateOrganizations, renderOrganizations } from './lib/organization-content.mjs';
-import { renderHomeFeature, renderElection, renderMemorial } from './lib/home-content.mjs';
+import { renderHomeFeature, renderMemorial } from './lib/home-content.mjs';
 import { validateStatewide, renderStatewide, validateResources, renderResources, validateScorecardLinks } from './lib/tools-content.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -18,11 +18,11 @@ const parts = { ACTIONS: renderActions(records), ORGANIZATIONS: renderOrganizati
 const page = template.replace(/\{\{(ACTIONS|ORGANIZATIONS)\}\}/g, (_, key) => parts[key]);
 const homeTemplate = await readFile(path.join(root, 'templates/home.html'), 'utf8');
 const memorial = JSON.parse(await readFile(path.join(root, 'content/memorial.json'), 'utf8'));
-const homeParts = { ELECTION: renderElection(), FEATURED_ACTION: renderHomeFeature(records), MEMORIAL: renderMemorial(memorial) };
+const homeParts = { FEATURED_ACTION: renderHomeFeature(records), MEMORIAL: renderMemorial(memorial) };
 for (const key of Object.keys(homeParts)) {
   if (homeTemplate.split(`{{${key}}}`).length !== 2) throw new Error(`Home template must contain exactly one {{${key}}} marker.`);
 }
-const home = homeTemplate.replace(/\{\{(ELECTION|FEATURED_ACTION|MEMORIAL)\}\}/g, (_, key) => homeParts[key]);
+const home = homeTemplate.replace(/\{\{(FEATURED_ACTION|MEMORIAL)\}\}/g, (_, key) => homeParts[key]);
 const toolsTemplate = await readFile(path.join(root, 'templates/tools.html'), 'utf8');
 const toolsParts = {
   STATEWIDE: renderStatewide(validateStatewide(JSON.parse(await readFile(path.join(root, 'content/statewide-officials.json'), 'utf8')))),

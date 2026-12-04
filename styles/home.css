@@ -22,8 +22,8 @@ body.home-page { background:#fff; color:#242d40; font:400 18px/1.6 'Montserrat',
 .home-hero-copy { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:30px 24px 50px; color:#fff; background:rgba(15,24,44,.54); text-align:center; }
 .home-page .home-hero h1 { color:#fff; font-size:54px; font-weight:650; line-height:1.12; letter-spacing:-.04em; }
 .home-page .home-hero p { margin-top:14px; color:#fff; font-size:19px; }
-.home-highlights { position:relative; z-index:1; display:grid; grid-template-columns:390px minmax(0,1fr); gap:22px; align-items:start; width:calc(100% - 80px); max-width:960px; margin:-48px auto 0; }
-.home-highlights:not(:has(.home-feature:not([hidden]))) { grid-template-columns:minmax(0,390px); justify-content:end; }
+.home-highlights { position:relative; z-index:1; width:calc(100% - 80px); max-width:960px; margin:-48px auto 0; }
+.home-highlights:not(:has(.home-feature:not([hidden]))) { display:none; }
 .election-card { min-width:0; padding:20px 22px 14px; border:1px solid #e1e5ed; background:#fff; border-radius:10px; box-shadow:0 5px 22px rgba(27,39,70,.12); display:flex; flex-direction:column; justify-content:flex-start; }
 .election-countdown { display:flex; gap:16px; align-items:center; }
 .election-days { color:#33498e; font-size:57px; font-weight:600; letter-spacing:-.065em; line-height:1; font-variant-numeric:tabular-nums; }
@@ -82,7 +82,6 @@ body.home-page { background:#fff; color:#242d40; font:400 18px/1.6 'Montserrat',
 @keyframes memorial-scroll { to { transform:translateX(-50%); } }
 @media (min-width:1024px) { .home-page .mobile-menu { display:none; } }
 @media (max-width:860px) {
-  .home-highlights { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:16px; }
   .election-card { padding:20px 18px 14px; }
   .home-feature { padding:20px; }
 }
@@ -97,7 +96,6 @@ body.home-page { background:#fff; color:#242d40; font:400 18px/1.6 'Montserrat',
   .home-page .footer-column { padding:30px; }
 }
 @media (max-width:650px) {
-  .home-highlights, .home-highlights:not(:has(.home-feature:not([hidden]))) { grid-template-columns:1fr; }
   .home-feature { border-radius:8px; }
   .memorial-heading { display:block; }
   .home-page .second-row { font-size:16px; padding-top:28px; }
